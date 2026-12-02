@@ -35,6 +35,7 @@ export default class extends BaseApplicationGenerator {
                 templates: [
                   'entity-audit-event.model.ts',
                   'entity-audit-modal.component.html',
+                  'entity-audit-modal.component.spec.ts',
                   'entity-audit-modal.component.ts',
                   'entity-audit.component.html',
                   'entity-audit.component.ts',

@@ -5,7 +5,7 @@
 </div>
 <div class="modal-body pad">
   <div>
-    <strong>__jhiTranslateTag__('entityAudit.detail.action', { "action": "action" })</strong>
+    <strong>__jhiTranslateTag__('entityAudit.detail.action', { "action": "action()" })</strong>
     <br /><br />
 
     <del class="ngx-diff-light-theme">__jhiTranslateTag__('entityAudit.detail.old')</del>
@@ -15,8 +15,8 @@
   <br />
 
   <label for="changelogDiff">__jhiTranslateTag__('entityAudit.detail.changedFields')</label>
-  @if (left && right) {
-    <ngx-unified-diff id="changelogDiff" class="ngx-diff-light-theme" [before]="left" [after]="right" />
+  @if (left() && right()) {
+    <ngx-unified-diff id="changelogDiff" class="ngx-diff-light-theme" [before]="left()" [after]="right()" />
   }
 </div>
 <div class="modal-footer">
