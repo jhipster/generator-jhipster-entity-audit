@@ -69,11 +69,6 @@ jobs:
           cmd: cli.cjs generate-sample ${{ matrix.sample }} --skip-jhipster-dependencies --skip-install ${{ matrix.extra-args }}
         env:
           JHI_JWT_SECRET_KEY: ${{ matrix.jwt-secret-key }}
-      # https://github.com/cypress-io/cypress/issues/35195
-      # Remove this pin when JHipster generates samples with Cypress 16.3.0 or newer.
-      - name: Work around Chrome 158 second-spec crash in JHipster-generated Cypress 16.0.0 (Cypress #35195)
-        if: steps.compare.outputs.equals != 'true'
-        run: npm pkg set devDependencies.cypress=16.3.0
       - run: npm run ci:backend:test
         if: steps.compare.outputs.equals != 'true'
         id: backend
