@@ -1,0 +1,50 @@
+import { describe, expect, it, vi } from 'vitest';
+import { HttpResponse } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+<%_ if (enableTranslation) { _%>
+import { provideTranslateService } from '@ngx-translate/core';
+<%_ } _%>
+import { Subject } from 'rxjs';
+
+import { EntityAuditEvent } from './entity-audit-event.model';
+import EntityAuditModalComponent from './entity-audit-modal.component';
+import { EntityAuditService } from './entity-audit.service';
+
+describe('EntityAuditModalComponent', () => {
+  it('renders the diff after the previous version arrives asynchronously', async () => {
+    const previousVersion = new Subject<HttpResponse<EntityAuditEvent>>();
+    TestBed.configureTestingModule({
+      providers: [
+<%_ if (enableTranslation) { _%>
+        provideTranslateService(),
+<%_ } _%>
+        NgbActiveModal,
+        { provide: EntityAuditService, useValue: { getPrevVersion: () => previousVersion } },
+      ],
+    });
+
+    const audit: EntityAuditEvent = {
+      id: 2,
+      entityId: '42',
+      entityType: 'Example',
+      action: 'UPDATE',
+      commitVersion: 2,
+      modifiedDate: new Date(),
+    };
+    const fixture = TestBed.createComponent(EntityAuditModalComponent);
+    const modal: HTMLElement = fixture.nativeElement;
+    fixture.componentInstance.openChange({ ...audit, entityValue: JSON.parse('{"name":"new-value"}') });
+    fixture.detectChanges();
+    expect(modal.querySelector('ngx-unified-diff')).toBeNull();
+
+    previousVersion.next(new HttpResponse({ body: { ...audit, entityValue: '{"name":"old-value"}' } }));
+    await vi.waitFor(() => {
+      const diff = modal.querySelector('ngx-unified-diff');
+      expect(diff).not.toBeNull();
+      expect(diff?.textContent).toContain('old-value');
+      expect(diff?.textContent).toContain('new-value');
+    });
+  });
+});

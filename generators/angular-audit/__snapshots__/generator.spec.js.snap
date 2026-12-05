@@ -14,6 +14,9 @@ exports[`SubGenerator angular-audit of entity-audit JHipster blueprint > run > s
   "src/main/webapp/app/admin/entity-audit/entity-audit-modal.component.html": {
     "stateCleared": "modified",
   },
+  "src/main/webapp/app/admin/entity-audit/entity-audit-modal.component.spec.ts": {
+    "stateCleared": "modified",
+  },
   "src/main/webapp/app/admin/entity-audit/entity-audit-modal.component.ts": {
     "stateCleared": "modified",
   },

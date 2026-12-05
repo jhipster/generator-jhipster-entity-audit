@@ -1,13 +1,15 @@
-import { Component, inject } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { UnifiedDiffComponent } from 'ngx-diff';
 
 <%_ if (enableTranslation) { _%>
 import { TranslateDirective } from 'app/shared/language';
+
 <%_ } _%>
-import { EntityAuditService } from './entity-audit.service';
 import { EntityAuditEvent } from './entity-audit-event.model';
+import { EntityAuditService } from './entity-audit.service';
 
 @Component({
   standalone: true,
@@ -36,9 +38,10 @@ import { EntityAuditEvent } from './entity-audit-event.model';
   ],
 })
 export default class EntityAuditModalComponent {
-  public activeModal = inject(NgbActiveModal);  action?: string;
-  left?: string;
-  right?: string;
+  public activeModal = inject(NgbActiveModal);
+  protected readonly action = signal<string | undefined>(undefined);
+  protected readonly left = signal<string | undefined>(undefined);
+  protected readonly right = signal<string | undefined>(undefined);
 
   private service = inject(EntityAuditService);
 
@@ -48,9 +51,9 @@ export default class EntityAuditModalComponent {
       const previousVersion = JSON.stringify(JSON.parse(data.entityValue ?? '{}'), null, 2);
       const currentVersion = JSON.stringify(audit.entityValue, null, 2);
 
-      this.action = audit.action;
-      this.left = previousVersion;
-      this.right = currentVersion;
+      this.action.set(audit.action);
+      this.left.set(previousVersion);
+      this.right.set(currentVersion);
     });
   }
 }
