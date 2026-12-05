@@ -46,14 +46,16 @@ export default class EntityAuditModalComponent {
   private service = inject(EntityAuditService);
 
   openChange(audit: EntityAuditEvent): void {
-    this.service.getPrevVersion(audit.entityType, audit.entityId, audit.commitVersion!).subscribe((res: HttpResponse<EntityAuditEvent>) => {
-      const data: EntityAuditEvent = res.body!;
-      const previousVersion = JSON.stringify(JSON.parse(data.entityValue ?? '{}'), null, 2);
-      const currentVersion = JSON.stringify(audit.entityValue, null, 2);
+    this.service.getPrevVersion(audit.entityType, audit.entityId, audit.commitVersion!).subscribe({
+      next: (res: HttpResponse<EntityAuditEvent>) => {
+        const previousVersion = JSON.stringify(JSON.parse(res.body?.entityValue ?? '{}'), null, 2);
+        const currentVersion = JSON.stringify(audit.entityValue, null, 2);
 
-      this.action.set(audit.action);
-      this.left.set(previousVersion);
-      this.right.set(currentVersion);
+        this.action.set(audit.action);
+        this.left.set(previousVersion);
+        this.right.set(currentVersion);
+      },
+      error: () => this.activeModal.dismiss('error'),
     });
   }
 }
