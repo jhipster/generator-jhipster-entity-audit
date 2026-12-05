@@ -1,5 +1,27 @@
 # Changelog
 
+## [6.4.0](https://github.com/jhipster/generator-jhipster-entity-audit/compare/v6.3.0...v6.4.0) (2026-12-05)
+
+
+### Features
+
+* **angular-audit:** signal-based state in the entity audit modal ([#421](https://github.com/jhipster/generator-jhipster-entity-audit/issues/421)) ([afd0194](https://github.com/jhipster/generator-jhipster-entity-audit/commit/afd0194453277871a8881f5fad83e09e60f0a8bb))
+* update generator-jhipster to v9.5.0 ([#418](https://github.com/jhipster/generator-jhipster-entity-audit/issues/418)) ([4b3ba49](https://github.com/jhipster/generator-jhipster-entity-audit/commit/4b3ba498d62ed3b1aa0b3643d5147195f49389aa))
+
+
+### Bug Fixes
+
+* **angular-audit:** handle a failed previous version request in the entity audit modal ([#422](https://github.com/jhipster/generator-jhipster-entity-audit/issues/422)) ([69cec56](https://github.com/jhipster/generator-jhipster-entity-audit/commit/69cec56037b5c8a1f43f059c9efa57af57aa803e))
+* **angular-audit:** translate the entity id filter placeholder with __jhiTranslatePipe__ ([#420](https://github.com/jhipster/generator-jhipster-entity-audit/issues/420)) ([b4d4558](https://github.com/jhipster/generator-jhipster-entity-audit/commit/b4d4558bd8e371455860a6b54ef894a0c846ec14))
+* **deps-dev:** bump fast-uri from 3.1.8 to 3.1.9 ([#410](https://github.com/jhipster/generator-jhipster-entity-audit/issues/410)) ([4677472](https://github.com/jhipster/generator-jhipster-entity-audit/commit/467747228363e545fe949f25a17bcca2e075ee29))
+* **deps-dev:** bump source-map-js from 1.2.1 to 1.2.2 ([#403](https://github.com/jhipster/generator-jhipster-entity-audit/issues/403)) ([22de99a](https://github.com/jhipster/generator-jhipster-entity-audit/commit/22de99aceb3c5c1810c56f2a9dfd8d3391521d04))
+* **deps:** bump @vitest/mocker and vitest ([#407](https://github.com/jhipster/generator-jhipster-entity-audit/issues/407)) ([bbf19a0](https://github.com/jhipster/generator-jhipster-entity-audit/commit/bbf19a0672add359d1b5ece2ccab1c027e1d8d00))
+* **deps:** bump ip-address from 10.7.2 to 10.7.5 ([#408](https://github.com/jhipster/generator-jhipster-entity-audit/issues/408)) ([39cea01](https://github.com/jhipster/generator-jhipster-entity-audit/commit/39cea01b6a27ab04d8682532f8f080c6ae29ac7c))
+* **deps:** bump org.javers:javers-core ([#404](https://github.com/jhipster/generator-jhipster-entity-audit/issues/404)) ([f799623](https://github.com/jhipster/generator-jhipster-entity-audit/commit/f7996239554dffe668aa9c7bf058bc87a6957ffd))
+* **deps:** bump org.javers:javers-core ([#415](https://github.com/jhipster/generator-jhipster-entity-audit/issues/415)) ([311c69d](https://github.com/jhipster/generator-jhipster-entity-audit/commit/311c69d090c04e6859e8fdda04e803eadcff6632))
+* **deps:** bump undici from 6.29.0 to 6.29.1 ([#409](https://github.com/jhipster/generator-jhipster-entity-audit/issues/409)) ([6e09a99](https://github.com/jhipster/generator-jhipster-entity-audit/commit/6e09a99f58634dfe12d32a36f0fda639a15b53ee))
+* update angular client to generator-jhipster-9.4.0 ([#406](https://github.com/jhipster/generator-jhipster-entity-audit/issues/406)) ([352e2f0](https://github.com/jhipster/generator-jhipster-entity-audit/commit/352e2f05c6cc78366727a7f215976133fbe188bb))
+
 ## [6.3.0](https://github.com/jhipster/generator-jhipster-entity-audit/compare/v6.2.0...v6.3.0) (2026-09-28)
 
 ### Features
