@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 
@@ -13,8 +13,18 @@ import EntityAuditModalComponent from './entity-audit-modal.component';
 import { EntityAuditService } from './entity-audit.service';
 
 describe('EntityAuditModalComponent', () => {
-  it('renders the diff after the previous version arrives asynchronously', async () => {
-    const previousVersion = new Subject<HttpResponse<EntityAuditEvent>>();
+  let previousVersion: Subject<HttpResponse<EntityAuditEvent>>;
+  const audit: EntityAuditEvent = {
+    id: 2,
+    entityId: '42',
+    entityType: 'Example',
+    action: 'UPDATE',
+    commitVersion: 2,
+    modifiedDate: new Date(),
+  };
+
+  beforeEach(() => {
+    previousVersion = new Subject<HttpResponse<EntityAuditEvent>>();
     TestBed.configureTestingModule({
       providers: [
 <%_ if (enableTranslation) { _%>
@@ -24,15 +34,9 @@ describe('EntityAuditModalComponent', () => {
         { provide: EntityAuditService, useValue: { getPrevVersion: () => previousVersion } },
       ],
     });
+  });
 
-    const audit: EntityAuditEvent = {
-      id: 2,
-      entityId: '42',
-      entityType: 'Example',
-      action: 'UPDATE',
-      commitVersion: 2,
-      modifiedDate: new Date(),
-    };
+  it('renders the diff after the previous version arrives asynchronously', async () => {
     const fixture = TestBed.createComponent(EntityAuditModalComponent);
     const modal: HTMLElement = fixture.nativeElement;
     fixture.componentInstance.openChange({ ...audit, entityValue: JSON.parse('{"name":"new-value"}') });
@@ -46,5 +50,30 @@ describe('EntityAuditModalComponent', () => {
       expect(diff?.textContent).toContain('old-value');
       expect(diff?.textContent).toContain('new-value');
     });
+  });
+
+  it('renders the diff against an empty previous version when the response has no body', async () => {
+    const fixture = TestBed.createComponent(EntityAuditModalComponent);
+    const modal: HTMLElement = fixture.nativeElement;
+    fixture.componentInstance.openChange({ ...audit, entityValue: JSON.parse('{"name":"new-value"}') });
+    fixture.detectChanges();
+
+    previousVersion.next(new HttpResponse<EntityAuditEvent>({ body: null }));
+    await vi.waitFor(() => {
+      const diff = modal.querySelector('ngx-unified-diff');
+      expect(diff).not.toBeNull();
+      expect(diff?.textContent).toContain('new-value');
+    });
+  });
+
+  it('dismisses the modal when the previous version cannot be loaded', () => {
+    const activeModal = TestBed.inject(NgbActiveModal);
+    const dismiss = vi.spyOn(activeModal, 'dismiss');
+    const fixture = TestBed.createComponent(EntityAuditModalComponent);
+    fixture.componentInstance.openChange(audit);
+
+    previousVersion.error(new Error('not found'));
+
+    expect(dismiss).toHaveBeenCalledWith('error');
   });
 });
