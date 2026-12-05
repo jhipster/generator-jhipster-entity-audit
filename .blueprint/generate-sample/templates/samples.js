@@ -13,7 +13,8 @@ export default Object.fromEntries(
       'job-name': `${auditFramework}, ${buildTool}, postgresql-mvc-jwt`,
       'sample-type': 'jdl-ejs',
       'sample-file': 'postgresql-mvc-jwt',
-      templateOptions: { auditFramework, buildTool },
+      // The client is the same for both audit frameworks: javers covers it with translation.
+      templateOptions: { auditFramework, buildTool, enableTranslation: auditFramework === 'javers' },
     },
   ]),
 );
