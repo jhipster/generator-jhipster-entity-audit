@@ -91,15 +91,6 @@ exports[`SubGenerator spring-boot-custom-audit of entity-audit JHipster blueprin
   "src/main/java/com/mycompany/myapp/repository/EntityAuditEventRepository.java": {
     "stateCleared": "modified",
   },
-  "src/main/java/com/mycompany/myapp/service/EntityAuditEventQueryService.java": {
-    "stateCleared": "modified",
-  },
-  "src/main/java/com/mycompany/myapp/service/EntityAuditEventService.java": {
-    "stateCleared": "modified",
-  },
-  "src/main/java/com/mycompany/myapp/service/criteria/EntityAuditEventCriteria.java": {
-    "stateCleared": "modified",
-  },
   "src/main/java/com/mycompany/myapp/service/dto/EntityAuditEventDTO.java": {
     "stateCleared": "modified",
   },
@@ -146,9 +137,6 @@ exports[`SubGenerator spring-boot-custom-audit of entity-audit JHipster blueprin
     "stateCleared": "modified",
   },
   "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTestSamples.java": {
-    "stateCleared": "modified",
-  },
-  "src/test/java/com/mycompany/myapp/service/criteria/EntityAuditEventCriteriaTest.java": {
     "stateCleared": "modified",
   },
   "src/test/java/com/mycompany/myapp/service/dto/EntityAuditEventDTOTest.java": {

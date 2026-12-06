@@ -63,7 +63,7 @@ export default class extends BaseApplicationGenerator {
           return;
         }
         const auditPage = Boolean(this.blueprintConfig.auditPage);
-        // The audit events are an entity of JHipster: read-only, filtered and paginated, its table and changelog the ones of the blueprint.
+        // The audit events are an entity of JHipster: read-only and paginated, its table and changelog the ones of the blueprint.
         const entity = {
           name: ENTITY_AUDIT_EVENT,
           changelogDate: application.entityAuditEventChangelogDate,
@@ -77,9 +77,7 @@ export default class extends BaseApplicationGenerator {
           // The angular audit page is written by the blueprint.
           skipClient: !auditPage || application.clientFramework === 'angular',
           pagination: 'pagination',
-          jpaMetamodelFiltering: true,
           dto: 'mapstruct',
-          service: 'serviceClass',
           searchEngine: 'no',
           fields: [
             { fieldName: 'entityId', fieldType: 'String', fieldValidateRules: ['required', 'maxlength'], fieldValidateRulesMaxlength: 50 },
