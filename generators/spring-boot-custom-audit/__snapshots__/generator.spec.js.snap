@@ -29,7 +29,7 @@ exports[`SubGenerator spring-boot-custom-audit of entity-audit JHipster blueprin
   "src/main/java/com/mycompany/myapp/domain/enumeration/EntityAuditAction.java": {
     "stateCleared": "modified",
   },
-  "src/main/java/com/mycompany/myapp/repository/EntityAuditEventRepository.java": {
+  "src/main/java/com/mycompany/myapp/service/mapper/EntityAuditEventPreviousEntityValueMapper.java": {
     "stateCleared": "modified",
   },
   "src/main/java/com/mycompany/myapp/web/rest/EntityAuditResource.java": {
@@ -60,6 +60,104 @@ exports[`SubGenerator spring-boot-custom-audit of entity-audit JHipster blueprin
     "stateCleared": "modified",
   },
   "src/test/java/com/mycompany/myapp/domain/AuthorityTestSamples.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventAsserts.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTestSamples.java": {
+    "stateCleared": "modified",
+  },
+}
+`;
+
+exports[`SubGenerator spring-boot-custom-audit of entity-audit JHipster blueprint > with the audit page and react > should match the entity audit event files snapshot 1`] = `
+{
+  "src/main/java/com/mycompany/myapp/audit/AsyncEntityAuditEventWriter.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/audit/EntityAuditEventListener.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/audit/EntityAuditEventWriter.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/domain/EntityAuditEvent.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/repository/EntityAuditEventRepository.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/EntityAuditEventQueryService.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/EntityAuditEventService.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/criteria/EntityAuditEventCriteria.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/dto/EntityAuditEventDTO.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/mapper/EntityAuditEventMapper.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/service/mapper/EntityAuditEventPreviousEntityValueMapper.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/java/com/mycompany/myapp/web/rest/EntityAuditEventResource.java": {
+    "stateCleared": "modified",
+  },
+  "src/main/resources/config/liquibase/changelog/20220101000100_added_entity_EntityAuditEvent.xml": {
+    "stateCleared": "modified",
+  },
+  "src/main/resources/config/liquibase/fake-data/jhi_entity_audit_event.csv": {
+    "state": "deleted",
+  },
+  "src/main/webapp/app/entities/admin/entity-audit-event/entity-audit-event-detail.tsx": {
+    "stateCleared": "modified",
+  },
+  "src/main/webapp/app/entities/admin/entity-audit-event/entity-audit-event-reducer.spec.ts": {
+    "stateCleared": "modified",
+  },
+  "src/main/webapp/app/entities/admin/entity-audit-event/entity-audit-event.reducer.ts": {
+    "stateCleared": "modified",
+  },
+  "src/main/webapp/app/entities/admin/entity-audit-event/entity-audit-event.tsx": {
+    "stateCleared": "modified",
+  },
+  "src/main/webapp/app/shared/model/admin/entity-audit-event.model.ts": {
+    "stateCleared": "modified",
+  },
+  "src/main/webapp/i18n/en/adminEntityAuditEvent.json": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/audit/TestEntityAuditEventWriter.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventAsserts.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTestSamples.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/service/criteria/EntityAuditEventCriteriaTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/service/dto/EntityAuditEventDTOTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/service/mapper/EntityAuditEventMapperTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/web/rest/EntityAuditEventResourceIT.java": {
     "stateCleared": "modified",
   },
 }
