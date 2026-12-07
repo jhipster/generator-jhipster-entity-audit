@@ -29,7 +29,7 @@ exports[`SubGenerator java-audit of entity-audit JHipster blueprint > run using 
   "src/main/java/com/mycompany/myapp/domain/enumeration/EntityAuditAction.java": {
     "stateCleared": "modified",
   },
-  "src/main/java/com/mycompany/myapp/repository/EntityAuditEventRepository.java": {
+  "src/main/java/com/mycompany/myapp/service/mapper/EntityAuditEventPreviousEntityValueMapper.java": {
     "stateCleared": "modified",
   },
   "src/main/java/com/mycompany/myapp/web/rest/EntityAuditResource.java": {
@@ -60,6 +60,15 @@ exports[`SubGenerator java-audit of entity-audit JHipster blueprint > run using 
     "stateCleared": "modified",
   },
   "src/test/java/com/mycompany/myapp/domain/AuthorityTestSamples.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventAsserts.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTest.java": {
+    "stateCleared": "modified",
+  },
+  "src/test/java/com/mycompany/myapp/domain/EntityAuditEventTestSamples.java": {
     "stateCleared": "modified",
   },
 }
