@@ -1,0 +1,29 @@
+package <%= packageName %>.service.mapper;
+
+import <%= packageName %>.domain.EntityAuditEvent;
+import <%= packageName %>.repository.EntityAuditEventRepository;
+import org.mapstruct.Named;
+import org.springframework.stereotype.Component;
+
+/**
+ * Maps an {@link EntityAuditEvent} to the value of the entity at the version before it.
+ */
+@Component
+public class EntityAuditEventPreviousEntityValueMapper {
+
+    private final EntityAuditEventRepository entityAuditEventRepository;
+
+    public EntityAuditEventPreviousEntityValueMapper(EntityAuditEventRepository entityAuditEventRepository) {
+        this.entityAuditEventRepository = entityAuditEventRepository;
+    }
+
+    @Named("previousEntityValue")
+    public String previousEntityValue(EntityAuditEvent entityAuditEvent) {
+        EntityAuditEvent previous = entityAuditEventRepository.findOneByEntityTypeAndEntityIdAndCommitVersion(
+            entityAuditEvent.getEntityType(),
+            entityAuditEvent.getEntityId(),
+            entityAuditEvent.getCommitVersion()
+        );
+        return previous != null ? previous.getEntityValue() : null;
+    }
+}
